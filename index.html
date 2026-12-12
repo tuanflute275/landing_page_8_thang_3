@@ -758,11 +758,23 @@
 
     <!-- Greeting overlay (shows after heart animation) -->
     <div class="greeting-overlay" id="greetingOverlay">
-        <div class="greeting-sub">Gửi tặng những người phụ nữ tuyệt vời nhất &#10084;</div>
+        <div class="greeting-sub" id="greetingText">Gửi tặng những người phụ nữ tuyệt vời nhất &#10084;</div>
         <div class="greeting-sub" style="margin-top: 8px; font-size: clamp(12px, 2vw, 18px); opacity: 0; animation: fadeInUp 1.5s ease forwards 2.5s; color: #e6668a;">&#8212; tuanflute &#127801;</div>
     </div>
 
     <script>
+        // Personalize greeting with URL param: ?to=TenNguoi
+        (function() {
+            const params = new URLSearchParams(window.location.search);
+            const toName = params.get('to');
+            if (toName && toName.trim()) {
+                const el = document.getElementById('greetingText');
+                el.innerHTML = 'Gửi tặng <strong style="color:#ff8fab;font-size:1.15em;">' +
+                    toName.trim().replace(/</g, '&lt;').replace(/>/g, '&gt;') +
+                    '</strong> — người phụ nữ tuyệt vời nhất ❤';
+            }
+        })();
+
         let rid = null;
         const SVG_NS = "http://www.w3.org/2000/svg";
         const pathlength = shape.getTotalLength();
