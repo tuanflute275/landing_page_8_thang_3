@@ -42,13 +42,17 @@
         body {
             overflow: hidden;
             cursor: default;
+            background: #0d0015;
+            margin: 0;
+            padding: 0;
         }
 
         .container {
             display: flex;
             justify-content: center;
             align-items: center;
-            height: 97vh;
+            height: 100vh;
+            width: 100vw;
         }
 
         .container svg {
@@ -1143,21 +1147,21 @@
             easing: 'easeInOutCubic',
             duration: 4000,
             begin: function (anim) {
-                leafOne.setAttribute("stroke", "black");
+                leafOne.setAttribute("stroke", "#a1b965");
                 leafOne.setAttribute("fill", "none");
-                leafTwo.setAttribute("stroke", "black");
+                leafTwo.setAttribute("stroke", "#a1b965");
                 leafTwo.setAttribute("fill", "none");
-                stickLine.setAttribute("stroke", "black");
+                stickLine.setAttribute("stroke", "#83AA2E");
                 stickLine.setAttribute("fill", "none");
-                leafS1.setAttribute("stroke", "black");
+                leafS1.setAttribute("stroke", "#a1b965");
                 leafS1.setAttribute("fill", "none");
-                rose1.setAttribute("stroke", "black");
+                rose1.setAttribute("stroke", "#F37D79");
                 rose1.setAttribute("fill", "none");
-                rose2.setAttribute("stroke", "black");
+                rose2.setAttribute("stroke", "#D86666");
                 rose2.setAttribute("fill", "none");
-                rose3.setAttribute("stroke", "black");
+                rose3.setAttribute("stroke", "#F37D79");
                 rose3.setAttribute("fill", "none");
-                rose4.setAttribute("stroke", "black");
+                rose4.setAttribute("stroke", "#D86666");
                 rose4.setAttribute("fill", "none");
             },
             complete: function (anim) {
