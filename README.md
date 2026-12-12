@@ -2,9 +2,6 @@
 
 Thiệp chúc mừng Ngày Quốc tế Phụ nữ 8/3 với hiệu ứng vẽ hoa hồng, pháo hoa và nhạc nền.
 
-## Demo
-
-
 ## Tính năng
 
 - **2 cảnh chuyển tiếp** — Cảnh 1: hoa hồng SVG vẽ từng nét; Cảnh 2: hoa hồng trong lọ thủy tinh CSS art
