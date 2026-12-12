@@ -42,7 +42,7 @@
         html, body {
             overflow: hidden;
             cursor: default;
-            background: #2a0a2e;
+            background: #1e0a24;
             margin: 0;
             padding: 0;
             width: 100%;
@@ -71,7 +71,7 @@
             position: relative;
             width: 100vw;
             height: 100vh;
-            background: radial-gradient(ellipse at center, #4a1942 0%, #2a0a2e 50%, #2a0a2e 100%);
+            background: radial-gradient(ellipse at center, #5c2248 0%, #3a1535 45%, #1e0a24 100%);
             overflow: hidden;
         }
 
@@ -577,12 +577,13 @@
 
         /* ===== SVG Styles ===== */
         svg {
-            width: 75%;
+            width: 60%;
             display: block;
             position: absolute;
             margin: auto;
-            top: 0;
-            bottom: 80px;
+            top: 15px;
+            bottom: auto;
+            height: 45vh;
             left: 0;
             right: 0;
             z-index: 1;
@@ -598,8 +599,9 @@
 
         @media (max-width: 768px) {
             svg {
-                width: 95%;
-                bottom: 50px;
+                width: 85%;
+                top: 10px;
+                height: 40vh;
             }
             .castle-inner {
                 transform: scale(0.65);
@@ -609,8 +611,9 @@
 
         @media (max-width: 480px) {
             svg {
-                width: 100%;
-                bottom: 40px;
+                width: 95%;
+                top: 5px;
+                height: 35vh;
             }
             .castle-inner {
                 transform: scale(0.5);
@@ -619,7 +622,7 @@
         }
 
         text {
-            fill: #e6668a;
+            fill: #f0789e;
             font-family: 'Dancing Script', cursive;
             font-size: 7px;
         }
@@ -656,7 +659,7 @@
 
         /* ===== Rose container bg ===== */
         #rose-t {
-            background: radial-gradient(ellipse at center, #4a1942 0%, #2a0a2e 50%, #2a0a2e 100%);
+            background: radial-gradient(ellipse at center, #5c2248 0%, #3a1535 45%, #1e0a24 100%);
             cursor: pointer;
             position: relative;
         }
@@ -729,7 +732,7 @@
             </textPath>
         </text>
 
-        <use id="useThePath" xlink:href="#partialPath" stroke="white" stroke-width=".5" stroke-opacity=".5" fill="none"
+        <use id="useThePath" xlink:href="#partialPath" stroke="#ffb6c1" stroke-width=".6" stroke-opacity=".6" fill="none"
             style="display:none;" />
     </svg>
 
