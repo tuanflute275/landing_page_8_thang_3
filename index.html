@@ -588,6 +588,35 @@
             z-index: 1;
         }
 
+        @media (max-width: 768px) {
+            svg {
+                width: 95%;
+                bottom: 60px;
+            }
+            #castle #table {
+                left: calc(50% - 120px) !important;
+                width: 240px !important;
+                height: 240px !important;
+                border-bottom-width: 50px !important;
+            }
+            #castle .shade-wrap {
+                left: calc(50% - 60px) !important;
+                top: calc(52% - 180px) !important;
+                transform: scale(0.7);
+            }
+        }
+
+        @media (max-width: 480px) {
+            svg {
+                width: 100%;
+                bottom: 50px;
+            }
+            #castle .shade-wrap {
+                transform: scale(0.6);
+                top: calc(52% - 160px) !important;
+            }
+        }
+
         text {
             fill: #e6668a;
             font-family: 'Dancing Script', cursive;
