@@ -623,11 +623,24 @@
             color: #ff6b9d;
             font-size: clamp(30px, 6vw, 50px);
             text-shadow: 0 0 15px rgba(255, 107, 157, 0.5);
+            bottom: 10%;
+            left: 50%;
+            transform: translateX(-50%);
+            top: auto !important;
+            animation: clickPulse 2s ease-in-out infinite !important;
+            white-space: nowrap;
+        }
+
+        @keyframes clickPulse {
+            0%, 100% { opacity: 1; transform: translateX(-50%) scale(1); }
+            50% { opacity: 0.5; transform: translateX(-50%) scale(1.05); }
         }
 
         /* ===== Rose container bg ===== */
         #rose-t {
             background: radial-gradient(ellipse at center, #1a0a1a 0%, #0d0015 50%, #000008 100%);
+            cursor: pointer;
+            position: relative;
         }
     </style>
 </head>
