@@ -588,32 +588,33 @@
             z-index: 1;
         }
 
+        .castle-inner {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+        }
+
         @media (max-width: 768px) {
             svg {
                 width: 95%;
-                bottom: 60px;
+                bottom: 50px;
             }
-            #castle #table {
-                left: calc(50% - 120px) !important;
-                width: 240px !important;
-                height: 240px !important;
-                border-bottom-width: 50px !important;
-            }
-            #castle .shade-wrap {
-                left: calc(50% - 60px) !important;
-                top: calc(52% - 180px) !important;
-                transform: scale(0.7);
+            .castle-inner {
+                transform: scale(0.65);
+                transform-origin: center center;
             }
         }
 
         @media (max-width: 480px) {
             svg {
                 width: 100%;
-                bottom: 50px;
+                bottom: 40px;
             }
-            #castle .shade-wrap {
-                transform: scale(0.6);
-                top: calc(52% - 160px) !important;
+            .castle-inner {
+                transform: scale(0.5);
+                transform-origin: center center;
             }
         }
 
@@ -883,27 +884,29 @@
                 src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b9/2023_Facebook_icon.svg/2048px-2023_Facebook_icon.svg.png"
                 alt="">
         </a>
-        <div id="table"></div>
-        <div class="shade-wrap hover-animation" id="main">
-            <div id="flower-wrap">
-                <div id="stem"></div>
-                <div id="petal1"></div>
-                <div id="petal2"></div>
-                <div id="petal3"></div>
-                <div id="petal4"></div>
-                <div id="petal5"></div>
-                <div id="falling-petal"></div>
-                <div id="leaf1"></div>
-                <div id="leaf2"></div>
+        <div class="castle-inner">
+            <div id="table"></div>
+            <div class="shade-wrap hover-animation" id="main">
+                <div id="flower-wrap">
+                    <div id="stem"></div>
+                    <div id="petal1"></div>
+                    <div id="petal2"></div>
+                    <div id="petal3"></div>
+                    <div id="petal4"></div>
+                    <div id="petal5"></div>
+                    <div id="falling-petal"></div>
+                    <div id="leaf1"></div>
+                    <div id="leaf2"></div>
+                </div>
             </div>
-        </div>
-        <div class="shade-wrap" id="sub">
-            <div id="shade-main-reflections"></div>
-            <div id="shade-main">
-                <div id="shade-handle-big"></div>
-                <div id="shade-handle-small"></div>
-                <div id="top-reflection"></div>
-                <div id="bottom-shade"></div>
+            <div class="shade-wrap" id="sub">
+                <div id="shade-main-reflections"></div>
+                <div id="shade-main">
+                    <div id="shade-handle-big"></div>
+                    <div id="shade-handle-small"></div>
+                    <div id="top-reflection"></div>
+                    <div id="bottom-shade"></div>
+                </div>
             </div>
         </div>
     </div>
