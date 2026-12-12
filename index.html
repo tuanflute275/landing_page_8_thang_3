@@ -628,6 +628,31 @@
             cursor: pointer;
             position: relative;
         }
+
+        #rose-t svg {
+            filter: drop-shadow(0 0 15px rgba(255, 100, 150, 0.4)) drop-shadow(0 0 40px rgba(255, 100, 150, 0.2));
+            animation: roseGlow 3s ease-in-out infinite;
+        }
+
+        @keyframes roseGlow {
+            0%, 100% { filter: drop-shadow(0 0 15px rgba(255, 100, 150, 0.4)) drop-shadow(0 0 40px rgba(255, 100, 150, 0.2)); }
+            50% { filter: drop-shadow(0 0 25px rgba(255, 100, 150, 0.7)) drop-shadow(0 0 60px rgba(255, 100, 150, 0.4)); }
+        }
+
+        /* Scene 1 sparkle particles */
+        .scene1-particle {
+            position: fixed;
+            border-radius: 50%;
+            pointer-events: none;
+            animation: scene1Float linear infinite;
+        }
+
+        @keyframes scene1Float {
+            0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+            20% { opacity: 1; }
+            80% { opacity: 0.6; }
+            100% { transform: translateY(-200px) rotate(360deg); opacity: 0; }
+        }
     </style>
 </head>
 
@@ -897,13 +922,36 @@
                                  c-16.072-12.613-41.381-26.674-72.329-23.977c-21.664,2.405-52.653,12.308-77.277,45.856c-13.392,19.922-16.495,52.272,4.132,72.986
                                  c3.371,3.385,7.075,6.243,11.008,8.573c4.885,2.894,10.125,4.964,15.515,6.228C354.624,212.802,357.947,181.899,370.903,162.627z" />
         </svg>
-        <p id="text-click" style="display: none;">Click me now !</p>
+        <p id="text-click" style="display: none;">Nhấn vào bông hồng nhé !</p>
     </div>
 
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/2.0.2/anime.min.js"></script>
 
     <script>
+        // ===== Scene 1 Particles =====
+        function createScene1Particles() {
+            const roseContainer = document.getElementById('rose-t');
+            if (!roseContainer) return;
+            const colors = ['#ff6b9d', '#ff8fab', '#ffb6c1', '#ffd700', '#ffffff'];
+            setInterval(() => {
+                if (roseContainer.style.display === 'none') return;
+                const p = document.createElement('div');
+                p.className = 'scene1-particle';
+                const size = 2 + Math.random() * 4;
+                p.style.width = size + 'px';
+                p.style.height = size + 'px';
+                p.style.background = colors[Math.floor(Math.random() * colors.length)];
+                p.style.boxShadow = '0 0 ' + (size * 2) + 'px ' + p.style.background;
+                p.style.left = (30 + Math.random() * 40) + 'vw';
+                p.style.top = (30 + Math.random() * 40) + 'vh';
+                p.style.animationDuration = (2 + Math.random() * 3) + 's';
+                document.body.appendChild(p);
+                setTimeout(() => p.remove(), 5000);
+            }, 300);
+        }
+        createScene1Particles();
+
         // ===== Sparkle Stars =====
         function createSparkleStars() {
             const container = document.getElementById('sparkle-container');
