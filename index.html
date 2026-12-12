@@ -5,21 +5,21 @@
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Happy Women 8-3</title>
-	
+    <title>Happy Women's Day 8-3</title>
+
 	<!-- Facebook Meta Tags -->
 	<meta property="og:url" content="https://happy-women-8-3.vercel.app/">
 	<meta property="og:type" content="website">
-	<meta property="og:title" content="Happy Women 8-3">
-	<meta property="og:description" content="">
+	<meta property="og:title" content="Happy Women's Day 8-3">
+	<meta property="og:description" content="A beautiful tribute to all the amazing women in the world">
 	<meta property="og:image" content="https://opengraph.b-cdn.net/production/images/21d9b561-e6a3-43ad-93e1-af3cb9b40a92.jpg?token=BQNKeBA9Yh6s-MhYww3J01aPxeva78u6Nx3S0xtHmSk&height=988&width=1000&expires=33265317095">
 
 	<!-- Twitter Meta Tags -->
 	<meta name="twitter:card" content="summary_large_image">
 	<meta property="twitter:domain" content="happy-women-8-3.vercel.app">
 	<meta property="twitter:url" content="https://happy-women-8-3.vercel.app/">
-	<meta name="twitter:title" content="Happy Women 8-3">
-	<meta name="twitter:description" content="">
+	<meta name="twitter:title" content="Happy Women's Day 8-3">
+	<meta name="twitter:description" content="A beautiful tribute to all the amazing women in the world">
 	<meta name="twitter:image" content="https://opengraph.b-cdn.net/production/images/21d9b561-e6a3-43ad-93e1-af3cb9b40a92.jpg?token=BQNKeBA9Yh6s-MhYww3J01aPxeva78u6Nx3S0xtHmSk&height=988&width=1000&expires=33265317095">
 
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.2.3/css/bootstrap-grid.min.css"
@@ -28,7 +28,22 @@
 
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
 
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Great+Vibes&family=Quicksand:wght@300;400;500&display=swap" rel="stylesheet">
+
     <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            overflow: hidden;
+            cursor: default;
+        }
+
         .container {
             display: flex;
             justify-content: center;
@@ -40,25 +55,17 @@
             width: 50%;
             height: 50%;
         }
-    </style>
-
-    <!-- aa2 -->
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-        }
 
         .hover-animation {
             animation: hover 1.75s ease-in-out infinite;
         }
 
+        /* ===== SCENE 1: Rose drawing ===== */
         #castle {
             position: relative;
             width: 100vw;
             height: 100vh;
-            /* background: radial-gradient(#293c4d, #001920); */
-            background: radial-gradient(pink, #1111);
+            background: radial-gradient(ellipse at center, #1a0a1a 0%, #0d0015 50%, #000008 100%);
             overflow: hidden;
         }
 
@@ -344,52 +351,215 @@
             opacity: 0;
         }
 
-        @keyframes hover {
+        /* ===== Falling Petals ===== */
+        .falling-petal-bg {
+            position: fixed;
+            font-size: 18px;
+            top: -30px;
+            animation: petalFall linear infinite;
+            opacity: 0.7;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        @keyframes petalFall {
             0% {
-                margin-top: 60px;
+                transform: translateY(-10vh) rotate(0deg) translateX(0);
+                opacity: 0;
             }
-
-            50% {
-                margin-top: 50px;
+            10% {
+                opacity: 0.8;
             }
-
+            90% {
+                opacity: 0.6;
+            }
             100% {
-                margin-top: 60px;
+                transform: translateY(105vh) rotate(720deg) translateX(80px);
+                opacity: 0;
             }
         }
 
-        @keyframes glow {
+        /* ===== Floating Hearts ===== */
+        .floating-heart {
+            position: fixed;
+            bottom: -30px;
+            font-size: 20px;
+            animation: heartFloat linear infinite;
+            opacity: 0;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        @keyframes heartFloat {
             0% {
-                box-shadow: 0 0 25px 0 #e8b2ca;
+                transform: translateY(0) scale(0.5);
+                opacity: 0;
             }
-
-            50% {
-                box-shadow: 0 0 45px 0 #e8b2ca;
+            15% {
+                opacity: 0.8;
             }
-
+            85% {
+                opacity: 0.5;
+            }
             100% {
-                box-shadow: 0 0 25px 0 #e8b2ca;
+                transform: translateY(-110vh) scale(1.2);
+                opacity: 0;
             }
+        }
+
+        /* ===== Greeting Message ===== */
+        .greeting-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            align-items: center;
+            padding-bottom: 8vh;
+            z-index: 10;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 1.5s ease-in-out;
+        }
+
+        .greeting-overlay.show {
+            opacity: 1;
+        }
+
+        .greeting-text {
+            font-family: 'Great Vibes', cursive;
+            color: #ff6b9d;
+            font-size: clamp(28px, 5vw, 60px);
+            text-shadow: 0 0 20px rgba(255, 107, 157, 0.5), 0 0 40px rgba(255, 107, 157, 0.3);
+            text-align: center;
+            animation: greetingPulse 3s ease-in-out infinite;
+        }
+
+        .greeting-sub {
+            font-family: 'Dancing Script', cursive;
+            color: #ffb6c1;
+            font-size: clamp(14px, 2.5vw, 24px);
+            margin-top: 10px;
+            text-shadow: 0 0 15px rgba(255, 182, 193, 0.4);
+            text-align: center;
+            opacity: 0;
+            animation: fadeInUp 1.5s ease forwards 1s;
+        }
+
+        @keyframes greetingPulse {
+            0%, 100% { text-shadow: 0 0 20px rgba(255, 107, 157, 0.5), 0 0 40px rgba(255, 107, 157, 0.3); }
+            50% { text-shadow: 0 0 30px rgba(255, 107, 157, 0.8), 0 0 60px rgba(255, 107, 157, 0.5), 0 0 80px rgba(255, 107, 157, 0.2); }
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ===== Sparkle Stars Background ===== */
+        .sparkle-star {
+            position: fixed;
+            width: 3px;
+            height: 3px;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle ease-in-out infinite;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.2; transform: scale(0.8); }
+            50% { opacity: 1; transform: scale(1.3); box-shadow: 0 0 6px 2px rgba(255, 255, 255, 0.6); }
+        }
+
+        /* ===== Confetti ===== */
+        .confetti-piece {
+            position: fixed;
+            top: -20px;
+            width: 10px;
+            height: 10px;
+            opacity: 0;
+            z-index: 100;
+            pointer-events: none;
+        }
+
+        @keyframes confettiFall {
+            0% {
+                transform: translateY(-10vh) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(110vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        /* ===== Music Button ===== */
+        .music-btn {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            border: 2px solid rgba(255, 107, 157, 0.6);
+            background: rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(10px);
+            color: #ff6b9d;
+            font-size: 18px;
+            cursor: pointer;
+            z-index: 999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            opacity: 0;
+        }
+
+        .music-btn:hover {
+            background: rgba(255, 107, 157, 0.2);
+            transform: scale(1.1);
+        }
+
+        .music-btn.visible {
+            opacity: 1;
+        }
+
+        .music-btn.playing {
+            animation: musicPulse 1s ease-in-out infinite;
+        }
+
+        @keyframes musicPulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(255, 107, 157, 0.4); }
+            50% { box-shadow: 0 0 0 10px rgba(255, 107, 157, 0); }
+        }
+
+        /* ===== Original Keyframes ===== */
+        @keyframes hover {
+            0% { margin-top: 60px; }
+            50% { margin-top: 50px; }
+            100% { margin-top: 60px; }
+        }
+
+        @keyframes glow {
+            0% { box-shadow: 0 0 25px 0 #e8b2ca; }
+            50% { box-shadow: 0 0 45px 0 #e8b2ca; }
+            100% { box-shadow: 0 0 25px 0 #e8b2ca; }
         }
 
         @keyframes fall {
             5% {
-                top: 209px;
-                left: 105px;
+                top: 209px; left: 105px;
                 transform: rotate(55deg) scale(0.9, 0.95) skew(-18deg);
                 opacity: 0.9;
             }
-
-            30% {
-                left: 90px;
-            }
-
-            55% {
-                left: 130px;
-            }
-
-            60%,
-            100% {
+            30% { left: 90px; }
+            55% { left: 130px; }
+            60%, 100% {
                 top: 380px;
                 transform: rotate(30deg) scale(0.9, 0.95) skew(-32deg);
                 opacity: 0;
@@ -397,55 +567,28 @@
         }
 
         @keyframes floatAnimate {
-            0% {
-                background-size: 105% 120%;
-                background-position: 0 0;
-                opacity: 0.7;
-            }
-
-            50% {
-                background-size: 100% 100%;
-                background-position: 0 0;
-                opacity: 0.5;
-            }
-
-            100% {
-                background-size: 105% 120%;
-                background-position: 0 0;
-                opacity: 0.7;
-            }
+            0% { background-size: 105% 120%; background-position: 0 0; opacity: 0.7; }
+            50% { background-size: 100% 100%; background-position: 0 0; opacity: 0.5; }
+            100% { background-size: 105% 120%; background-position: 0 0; opacity: 0.7; }
         }
+
         @keyframes floatUp {
-            0% {
-                transform: translateY(100px);
-                opacity: 0;
-            }
-            50% {
-                transform: translateY(0);
-                opacity: 1;
-            }
-            100% {
-                transform: translateY(100px);
-                opacity: 0;
-            }
+            0% { transform: translateY(100px); opacity: 0; }
+            50% { transform: translateY(0); opacity: 1; }
+            100% { transform: translateY(100px); opacity: 0; }
         }
 
         @keyframes blink {
-            0%, 100% {
-                opacity: 1;
-            }
-            50% {
-                opacity: 0;
-            }
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
         }
 
         .btn {
             animation: floatUp 3s ease-in-out infinite, blink 1s infinite;
         }
-    </style>
-    <style>
-        svg {
 
+        /* ===== SVG Styles ===== */
+        svg {
             width: 80%;
             display: block;
             position: absolute;
@@ -459,25 +602,52 @@
 
         text {
             fill: #e6668a;
-            font-family: consolas;
+            font-family: 'Dancing Script', cursive;
             font-size: 9px;
         }
 
         p {
             position: absolute;
-            z-index: 2
+            z-index: 2;
         }
 
         label {
             -webkit-font-smoothing: antialiased;
             -moz-osx-font-smoothing: grayscale;
-            opacity: .8
+            opacity: .8;
+        }
+
+        /* ===== Rose click text ===== */
+        #text-click {
+            font-family: 'Great Vibes', cursive;
+            color: #ff6b9d;
+            font-size: clamp(30px, 6vw, 50px);
+            text-shadow: 0 0 15px rgba(255, 107, 157, 0.5);
+        }
+
+        /* ===== Rose container bg ===== */
+        #rose-t {
+            background: radial-gradient(ellipse at center, #1a0a1a 0%, #0d0015 50%, #000008 100%);
         }
     </style>
 </head>
 
 <body>
 
+    <!-- Background Music -->
+    <audio id="bgMusic" loop preload="auto">
+        <source src="https://www.bensound.com/bensound-music/bensound-love.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Music Toggle Button -->
+    <button class="music-btn" id="musicBtn" title="Toggle Music">
+        <span id="musicIcon">&#9835;</span>
+    </button>
+
+    <!-- Sparkle Stars (generated by JS) -->
+    <div id="sparkle-container"></div>
+
+    <!-- Heart SVG (scene 1) -->
     <svg style="display: none; top: 20px;" id="theSvg" viewBox="-120 -30 240 180" enable-background="new 0 0 174 148"
         xml:space="preserve">
         <defs>
@@ -488,20 +658,19 @@
                 <feComposite in="color" in2="shadow" operator="in" />
                 <feComposite in="SourceGraphic" />
             </filter>
-            <path id="shape" d="M0, 21.054 
-       C0, 21.054 24.618, -15.165 60.750, 8.554 
+            <path id="shape" d="M0, 21.054
+       C0, 21.054 24.618, -15.165 60.750, 8.554
        C93.249, 29.888 57.749, 96.888 0, 117.388
        C-57.749, 96.888  -93.249, 29.888 -60.750, 8.554
-       C-24.618, -15.165  -0, 21.054 -0, 21.054z    
+       C-24.618, -15.165  -0, 21.054 -0, 21.054z
     " />
             <path id="partialPath" />
-
         </defs>
 
         <text dy="-2">
-            <textPath style="font-family: fantasy;" xlink:href="#partialPath" startOffset="12">
+            <textPath style="font-family: 'Dancing Script', cursive;" xlink:href="#partialPath" startOffset="12">
                 Happy Women's Day
-                🌹.......................................................................TUANFLUTE🌹
+                &#127801;.......................................................................TUANFLUTE&#127801;
                 ..................................................................................................
             </textPath>
         </text>
@@ -510,20 +679,24 @@
             style="display:none;" />
     </svg>
 
+    <!-- Greeting overlay (shows after heart animation) -->
+    <div class="greeting-overlay" id="greetingOverlay">
+        <div class="greeting-text">Happy Women's Day</div>
+        <div class="greeting-sub">To all the amazing women who make this world beautiful &#10084;</div>
+    </div>
+
     <script>
-        let rid = null; // request animation id
+        let rid = null;
         const SVG_NS = "http://www.w3.org/2000/svg";
         const pathlength = shape.getTotalLength();
 
-        let t = 0; // at the begining of the path
+        let t = 0;
         let lengthAtT = pathlength * t;
 
         let d = shape.getAttribute("d");
 
-        // 1. build the d array
-        let n = d.match(/C/gi).length; // how many times
-
-        let pos = 0; // the position, used to find the indexOf the nth C
+        let n = d.match(/C/gi).length;
+        let pos = 0;
 
         class subPath {
             constructor(d) {
@@ -531,24 +704,20 @@
                 this.get_PointsRy();
                 this.previous = subpaths.length > 0 ? subpaths[subpaths.length - 1] : null;
                 this.measurePath();
-                this.get_M_Point(); //lastPoint
+                this.get_M_Point();
                 this.lastCubicBezier;
                 this.get_lastCubicBezier();
             }
 
             get_PointsRy() {
                 this.pointsRy = [];
-                let temp = this.d.split(/[A-Z,a-z\s,]/).filter(v => v); // remove empty elements
-                temp.map(item => {
-                    this.pointsRy.push(parseFloat(item));
-                }); //this.pointsRy numbers not strings
+                let temp = this.d.split(/[A-Z,a-z\s,]/).filter(v => v);
+                temp.map(item => { this.pointsRy.push(parseFloat(item)); });
             }
 
             measurePath() {
                 let path = document.createElementNS(SVG_NS, "path");
                 path.setAttributeNS(null, "d", this.d);
-                // no need to append it to the SVG
-                // the lengths of every path in dry
                 this.pathLength = path.getTotalLength();
             }
 
@@ -565,14 +734,9 @@
 
             get_lastCubicBezier() {
                 let lastIndexOfC = this.d.lastIndexOf("C");
-                let temp = this.d
-                    .substring(lastIndexOfC + 1)
-                    .split(/[\s,]/)
-                    .filter(v => v);
+                let temp = this.d.substring(lastIndexOfC + 1).split(/[\s,]/).filter(v => v);
                 let _temp = [];
-                temp.map(item => {
-                    _temp.push(parseFloat(item));
-                });
+                temp.map(item => { _temp.push(parseFloat(item)); });
                 this.lastCubicBezier = [this.M_point];
                 for (let i = 0; i < _temp.length; i += 2) {
                     this.lastCubicBezier.push(_temp.slice(i, i + 2));
@@ -581,121 +745,70 @@
         }
 
         let subpaths = [];
-
-        // create new subPaths
         for (let i = 0; i < n; i++) {
-            // finds the of nth C in d
             let newpos = d.indexOf("C", pos + 1);
             if (i > 0) {
-                // if it's not the first C
                 let sPath = new subPath(d.substring(0, newpos));
                 subpaths.push(sPath);
             }
-            //change the value of the position pos
             pos = newpos;
         }
-        // at the end add d to the subpaths array
         subpaths.push(new subPath(d));
 
-        // 2. get the index of the bezierLengths where the point at t is
         let index;
         for (index = 0; index < subpaths.length; index++) {
-            if (subpaths[index].pathLength >= lengthAtT) {
-                break;
-            }
+            if (subpaths[index].pathLength >= lengthAtT) { break; }
         }
 
         function get_T(t, index) {
             let T;
             lengthAtT = pathlength * t;
             if (index > 0) {
-                T =
-                    (lengthAtT - subpaths[index].previous.pathLength) /
+                T = (lengthAtT - subpaths[index].previous.pathLength) /
                     (subpaths[index].pathLength - subpaths[index].previous.pathLength);
             } else {
                 T = lengthAtT / subpaths[index].pathLength;
             }
-            //console.log(T)
             return T;
         }
 
         let T = get_T(t, index);
-
         let newPoints = getBezierPoints(T, subpaths[index].lastCubicBezier);
-
         drawCBezier(newPoints, partialPath, index);
 
         function getBezierPoints(t, points) {
             let helperPoints = [];
-
-            // helper points 0,1,2
             for (let i = 1; i < 4; i++) {
-                //points.length must be 4 !!!
                 let p = lerp(points[i - 1], points[i], t);
                 helperPoints.push(p);
             }
-
-            // helper points 3,4
             helperPoints.push(lerp(helperPoints[0], helperPoints[1], t));
             helperPoints.push(lerp(helperPoints[1], helperPoints[2], t));
-
-            // helper point 5 is where the first Bézier ends and where the second Bézier begins
             helperPoints.push(lerp(helperPoints[3], helperPoints[4], t));
 
-            // points for the dynamic bézier
-            let firstBezier = [
-                points[0],
-                helperPoints[0],
-                helperPoints[3],
-                helperPoints[5]
-            ];
-            //console.log(firstBezier)
+            let firstBezier = [points[0], helperPoints[0], helperPoints[3], helperPoints[5]];
             return firstBezier;
         }
 
         function lerp(A, B, t) {
-            // a virtual line from A to B
-            // get the position of a point on this line
-            // if(t == .5) the point in in the center of the line
-            // 0 <= t <= 1
-            let ry = [
-                (B[0] - A[0]) * t + A[0], //x
-                (B[1] - A[1]) * t + A[1] //y
-            ];
+            let ry = [(B[0] - A[0]) * t + A[0], (B[1] - A[1]) * t + A[1]];
             return ry;
         }
 
         function drawCBezier(points, path, index) {
             let d;
-
             if (index > 0) {
                 d = subpaths[index].previous.d;
             } else {
                 d = `M${points[0][0]},${points[0][1]} C`;
             }
-
-            // points.length == 4
             for (let i = 1; i < 4; i++) {
                 d += ` ${points[i][0]},${points[i][1]} `;
             }
-            //console.log(d)
             partialPath.setAttributeNS(null, "d", d);
         }
 
-        /*
-        _t.addEventListener("input", ()=>{
-          t = _t.value;
-          lengthAtT = pathlength*t;
-          for(index = 0; index < subpaths.length; index++){
-        if(subpaths[index].pathLength >= lengthAtT){break; }  
-        }
-          T = get_T(t, index); 
-          newPoints = getBezierPoints(T,subpaths[index].lastCubicBezier);
-          drawCBezier(newPoints, partialPath, index);
-        })*/
-
         t = 0.025;
-
 
         Typing();
         theSvg.addEventListener("click", () => {
@@ -703,28 +816,16 @@
                 window.cancelAnimationFrame(rid);
                 rid = null;
             } else {
-                if (t >= 1) {
-                    t = 0.025;
-                }
+                if (t >= 1) { t = 0.025; }
                 rid = window.requestAnimationFrame(Typing);
-            }
-        });
-
-        cb.addEventListener("input", () => {
-            if (cb.checked) {
-                useThePath.style.display = "block";
-            } else {
-                useThePath.style.display = "none";
             }
         });
     </script>
 
-
+    <!-- Scene 2: Flower in vase -->
     <div id="castle" style="display: none;">
         <a name="" id="" class="btn btn-primary" href="https://www.facebook.com/profile.php?id=100047425502024"
-            target="_blank" role="button" style="
-    text-decoration: none;
-    ">
+            target="_blank" role="button" style="text-decoration: none;">
             <img height="20px"
                 src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b9/2023_Facebook_icon.svg/2048px-2023_Facebook_icon.svg.png"
                 alt="">
@@ -754,7 +855,7 @@
         </div>
     </div>
 
-
+    <!-- Scene 1: Rose drawing -->
     <div class="container" id="rose-t">
         <svg viewBox="0 0 512 512">
             <path class="leafOne" d="M124.302,328.222c-2.466-2.901-5.036-5.334-7.648-7.212c-1.884-1.354-4.49-1.207-6.201,0.36
@@ -799,27 +900,128 @@
                                  c-16.072-12.613-41.381-26.674-72.329-23.977c-21.664,2.405-52.653,12.308-77.277,45.856c-13.392,19.922-16.495,52.272,4.132,72.986
                                  c3.371,3.385,7.075,6.243,11.008,8.573c4.885,2.894,10.125,4.964,15.515,6.228C354.624,212.802,357.947,181.899,370.903,162.627z" />
         </svg>
-        <p id="text-click" style=" display: none;   font-family: fantasy;
-        color: indianred;
-        font-size: 50px;
-        top: 80%;">Click me now !</p>
+        <p id="text-click" style="display: none;">Click me now !</p>
     </div>
-
 
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/2.0.2/anime.min.js"></script>
 
-    <!-- aa3 -->
     <script>
+        // ===== Sparkle Stars =====
+        function createSparkleStars() {
+            const container = document.getElementById('sparkle-container');
+            for (let i = 0; i < 50; i++) {
+                const star = document.createElement('div');
+                star.className = 'sparkle-star';
+                star.style.left = Math.random() * 100 + 'vw';
+                star.style.top = Math.random() * 100 + 'vh';
+                star.style.animationDuration = (2 + Math.random() * 3) + 's';
+                star.style.animationDelay = Math.random() * 3 + 's';
+                star.style.width = (1 + Math.random() * 3) + 'px';
+                star.style.height = star.style.width;
+                container.appendChild(star);
+            }
+        }
+        createSparkleStars();
 
+        // ===== Falling Petals =====
+        function createFallingPetals() {
+            const petals = ['&#127800;', '&#127803;', '&#127804;', '&#10024;'];
+            setInterval(() => {
+                const petal = document.createElement('div');
+                petal.className = 'falling-petal-bg';
+                petal.innerHTML = petals[Math.floor(Math.random() * petals.length)];
+                petal.style.left = Math.random() * 100 + 'vw';
+                petal.style.fontSize = (12 + Math.random() * 16) + 'px';
+                petal.style.animationDuration = (5 + Math.random() * 8) + 's';
+                petal.style.animationDelay = Math.random() * 2 + 's';
+                document.body.appendChild(petal);
+                setTimeout(() => petal.remove(), 15000);
+            }, 600);
+        }
+
+        // ===== Floating Hearts =====
+        function createFloatingHearts() {
+            const hearts = ['&#10084;&#65039;', '&#128151;', '&#128153;', '&#128156;'];
+            setInterval(() => {
+                const heart = document.createElement('div');
+                heart.className = 'floating-heart';
+                heart.innerHTML = hearts[Math.floor(Math.random() * hearts.length)];
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.fontSize = (14 + Math.random() * 18) + 'px';
+                heart.style.animationDuration = (6 + Math.random() * 6) + 's';
+                heart.style.animationDelay = Math.random() * 2 + 's';
+                document.body.appendChild(heart);
+                setTimeout(() => heart.remove(), 14000);
+            }, 800);
+        }
+
+        // ===== Confetti Burst =====
+        function createConfetti() {
+            const colors = ['#ff6b9d', '#ff8fab', '#ffb6c1', '#ffd1dc', '#ff69b4', '#ff1493', '#ffd700', '#ff6347'];
+            for (let i = 0; i < 80; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti-piece';
+                confetti.style.left = Math.random() * 100 + 'vw';
+                confetti.style.width = (5 + Math.random() * 10) + 'px';
+                confetti.style.height = (5 + Math.random() * 10) + 'px';
+                confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+                confetti.style.animation = `confettiFall ${2 + Math.random() * 3}s ease-out ${Math.random() * 0.5}s forwards`;
+                document.body.appendChild(confetti);
+                setTimeout(() => confetti.remove(), 5000);
+            }
+        }
+
+        // ===== Music Controller =====
+        const bgMusic = document.getElementById('bgMusic');
+        const musicBtn = document.getElementById('musicBtn');
+        const musicIcon = document.getElementById('musicIcon');
+        let isPlaying = false;
+
+        musicBtn.addEventListener('click', () => {
+            if (isPlaying) {
+                bgMusic.pause();
+                musicBtn.classList.remove('playing');
+                musicIcon.innerHTML = '&#9835;';
+            } else {
+                bgMusic.volume = 0.3;
+                bgMusic.play().catch(() => {});
+                musicBtn.classList.add('playing');
+                musicIcon.innerHTML = '&#9836;';
+            }
+            isPlaying = !isPlaying;
+        });
+
+        // ===== Main Flow =====
         (() => {
             setTimeout(() => {
                 document.querySelector("#text-click").style.display = "inherit";
             }, 4000);
+
             document.querySelector("#rose-t").onclick = function () {
                 document.querySelector("#rose-t").style.display = "none";
                 document.querySelector("#castle").style.display = "inherit";
-                document.querySelector("#theSvg").style.display = "inherit"
+                document.querySelector("#theSvg").style.display = "inherit";
+
+                // Start effects
+                createConfetti();
+                createFallingPetals();
+                createFloatingHearts();
+                musicBtn.classList.add('visible');
+
+                // Auto-play music
+                bgMusic.volume = 0.3;
+                bgMusic.play().then(() => {
+                    isPlaying = true;
+                    musicBtn.classList.add('playing');
+                    musicIcon.innerHTML = '&#9836;';
+                }).catch(() => {});
+
+                // Show greeting after heart animation
+                setTimeout(() => {
+                    document.getElementById('greetingOverlay').classList.add('show');
+                }, 3000);
 
                 rid = window.requestAnimationFrame(Typing);
                 function Typing() {
@@ -833,15 +1035,14 @@
 
                     lengthAtT = pathlength * t;
                     for (index = 0; index < subpaths.length; index++) {
-                        if (subpaths[index].pathLength >= lengthAtT) {
-                            break;
-                        }
+                        if (subpaths[index].pathLength >= lengthAtT) { break; }
                     }
                     T = get_T(t, index);
                     newPoints = getBezierPoints(T, subpaths[index].lastCubicBezier);
                     drawCBezier(newPoints, partialPath, index);
                 }
             }
+
             const head = document.getElementsByTagName('head')[0];
             let animationId = 1;
 
@@ -890,7 +1091,6 @@
                 document.getElementById(node).appendChild(dust);
             }
 
-            // yes, I'm doing it manually to get the effect I want.. can be easily changed to render randomly
             [[130, 132, 150, 152, .15, 2.5, .1, 'sub'],
             [65, 63, 300, 299, .5, 2, .2, 'sub'],
             [70, 70, 150, 150, .45, 2, .5],
@@ -911,7 +1111,6 @@
             [135, 132, 170, 190, .25, 2.5, .75],
             [135, 132, 320, 315, .2, 5, .3, 'sub']
             ].forEach((o) => CreateMagicDust(...o));
-
         })();
     </script>
 
@@ -931,61 +1130,43 @@
             easing: 'easeInOutCubic',
             duration: 4000,
             begin: function (anim) {
-                //Leaf One
                 leafOne.setAttribute("stroke", "black");
                 leafOne.setAttribute("fill", "none");
-                // Leaf Two
                 leafTwo.setAttribute("stroke", "black");
                 leafTwo.setAttribute("fill", "none");
-                //Stick
                 stickLine.setAttribute("stroke", "black");
                 stickLine.setAttribute("fill", "none");
-                // Leaf S1
                 leafS1.setAttribute("stroke", "black");
                 leafS1.setAttribute("fill", "none");
-                //Rose One
                 rose1.setAttribute("stroke", "black");
                 rose1.setAttribute("fill", "none");
-                //Rose Two
                 rose2.setAttribute("stroke", "black");
                 rose2.setAttribute("fill", "none");
-                //Rose Three
                 rose3.setAttribute("stroke", "black");
                 rose3.setAttribute("fill", "none");
-                //Rose Three
                 rose4.setAttribute("stroke", "black");
                 rose4.setAttribute("fill", "none");
             },
             complete: function (anim) {
-                //Leaf One
                 leafOne.setAttribute("fill", "#9CDD05");
                 leafOne.setAttribute("stroke", "none");
-                //Leaf Two 
                 leafTwo.setAttribute("fill", "#9CDD05");
                 leafTwo.setAttribute("stroke", "none");
-                //Stick
                 stickLine.setAttribute("fill", "#83AA2E");
                 stickLine.setAttribute("stroke", "none");
-                // Leaf S1
                 leafS1.setAttribute("fill", "#9CDD05");
                 leafS1.setAttribute("stroke", "none");
-                // Rose 1
                 rose1.setAttribute("fill", "#F37D79");
                 rose1.setAttribute("stroke", "none");
-                // Rose 2
                 rose2.setAttribute("fill", "#D86666");
                 rose2.setAttribute("stroke", "none");
-                // Rose 3
                 rose3.setAttribute("fill", "#F37D79");
                 rose3.setAttribute("stroke", "none");
-                // Rose 3
                 rose4.setAttribute("fill", "#D86666");
                 rose4.setAttribute("stroke", "none");
             },
             autoplay: true,
         });
-
-
     </script>
 </body>
 
