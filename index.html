@@ -414,15 +414,12 @@
         /* ===== Greeting Message ===== */
         .greeting-overlay {
             position: fixed;
-            top: 0;
+            bottom: 20px;
             left: 0;
             width: 100%;
-            height: 100%;
             display: flex;
             flex-direction: column;
-            justify-content: flex-end;
             align-items: center;
-            padding-bottom: 8vh;
             z-index: 10;
             pointer-events: none;
             opacity: 0;
@@ -433,29 +430,14 @@
             opacity: 1;
         }
 
-        .greeting-text {
-            font-family: 'Great Vibes', cursive;
-            color: #ff6b9d;
-            font-size: clamp(28px, 5vw, 60px);
-            text-shadow: 0 0 20px rgba(255, 107, 157, 0.5), 0 0 40px rgba(255, 107, 157, 0.3);
-            text-align: center;
-            animation: greetingPulse 3s ease-in-out infinite;
-        }
-
         .greeting-sub {
             font-family: 'Dancing Script', cursive;
             color: #ffb6c1;
-            font-size: clamp(14px, 2.5vw, 24px);
-            margin-top: 10px;
+            font-size: clamp(14px, 2.5vw, 22px);
             text-shadow: 0 0 15px rgba(255, 182, 193, 0.4);
             text-align: center;
             opacity: 0;
             animation: fadeInUp 1.5s ease forwards 1s;
-        }
-
-        @keyframes greetingPulse {
-            0%, 100% { text-shadow: 0 0 20px rgba(255, 107, 157, 0.5), 0 0 40px rgba(255, 107, 157, 0.3); }
-            50% { text-shadow: 0 0 30px rgba(255, 107, 157, 0.8), 0 0 60px rgba(255, 107, 157, 0.5), 0 0 80px rgba(255, 107, 157, 0.2); }
         }
 
         @keyframes fadeInUp {
@@ -698,7 +680,6 @@
 
     <!-- Greeting overlay (shows after heart animation) -->
     <div class="greeting-overlay" id="greetingOverlay">
-        <div class="greeting-text">Happy Women's Day</div>
         <div class="greeting-sub">To all the amazing women who make this world beautiful &#10084;</div>
     </div>
 
